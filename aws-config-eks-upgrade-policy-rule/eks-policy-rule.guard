@@ -1,0 +1,3 @@
+rule check_eks_policy {
+configuration.UpgradePolicy.SupportType == "STANDARD"
+}

@@ -1,0 +1,23 @@
+Parameters:
+  NotificationEmail:
+    Type: String
+Resources:
+  awsconfigeksrule:
+    Type: AWS::Config::ConfigRule
+    Properties:
+      ConfigRuleName: aws-config-eks-policy-rule
+      Description: AWS config rule to check EKS cluster upgrade policy
+      Scope:
+        ComplianceResourceTypes:
+          - AWS::EKS::Cluster
+      Source:
+        Owner: CUSTOM_POLICY
+        CustomPolicyDetails:
+            EnableDebugLogDelivery: true
+            PolicyRuntime: guard-2.x.x
+            PolicyText: !Rain::Embed ./eks-policy-rule.guard
+        SourceDetails:
+          - EventSource: aws.config
+            MessageType: ConfigurationItemChangeNotification
+          - EventSource: aws.config
+            MessageType: OversizedConfigurationItemChangeNotification
