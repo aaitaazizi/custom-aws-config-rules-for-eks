@@ -43,7 +43,7 @@ def is_compliant(configurationItem):
     
     try:
         # Extract EKS version from the configuration
-        eks_version = configurationItem['configuration'].get('version')
+        eks_version = configurationItem['configuration'].get('Version')
         
         if not eks_version:
             logger.warning("EKS version not found in configuration")

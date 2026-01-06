@@ -54,7 +54,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       Code:
-        ZipFile: !Rain::Embed ./custom-eks-rule-lambda.py
+        ZipFile: !Rain::Embed ./config_lambda.py
       Environment:
         Variables:
           SNS_TOPIC_ARN:
@@ -84,7 +84,7 @@ Resources:
   awsconfigeksrule:
     Type: AWS::Config::ConfigRule
     Properties:
-      ConfigRuleName: aws-config-eks-rule
+      ConfigRuleName: aws-config-eks-version-rule
       Description: custom AWS config rule to check EKS cluster version
       Scope:
         ComplianceResourceTypes:
