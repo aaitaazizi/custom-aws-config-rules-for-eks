@@ -1,6 +1,3 @@
-Parameters:
-  NotificationEmail:
-    Type: String
 Resources:
   awsconfigeksrule:
     Type: AWS::Config::ConfigRule
